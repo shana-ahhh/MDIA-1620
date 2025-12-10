@@ -1,144 +1,391 @@
-//------------------------- Seting up shop (Lab #1, Week 3) -------------------------//
+// STABLE 1
 
-// Declare variables with values for the following:
-// - the name of the horse at the stable
-// - the age of the horse
-// - whether the horse is inside or outside
-// - the cost to board the horse monthly
-// - the fee for a late payment (monthly rate + 20%)
+// let horseName = "Jelly";
+// let horseAge = "5";
+// let isHorseInside = true;
+// let monthlyFee = 100;
+// let latePaymentFee = monthlyFee * 0.2;
+
+// let welcomeMessage = "Welcome to my stables!";
+// let latePaymentMessage =
+//     "The monthly payment for " +
+//     horseName +
+//     " is " +
+//     monthlyFee +
+//     ". The fee due to late monthly payment is " +
+//     latePaymentFee +
+//     ". The total fee is " +
+//     (monthlyFee + latePaymentFee) +
+//     ".";
+
+// let horses = {
+//     horseOne: {
+//         name: horseName,
+//         nickname: "Choco",
+//         favTreat: "candy",
+//         age: 3,
+//         monthlyRent: monthlyFee,
+//         isInside: isHorseInside,
+//         colour: "black",
+//         trainingLevel: "beginner",
+//     },
+//     horseTwo: {
+//         name: "Lily",
+//         nickname: "Milk",
+//         favTreat: "peanut",
+//         age: 7,
+//         monthlyRent: 130,
+//         isInside: false,
+//         colour: "brown",
+//         trainingLevel: "advanced",
+//     },
+//     horseThree: {
+//         name: "Flora",
+//         nickname: "Bubble",
+//         favTreat: "chips",
+//         age: 10,
+//         monthlyRent: 155,
+//         isInside: true,
+//         colour: "white",
+//         trainingLevel: "intermediate",
+//     },
+// };
+
+// let newHorse = {
+//     name: "Leena",
+//     nickname: "Tea",
+//     favTreat: "potato",
+//     age: 4,
+//     monthlyRent: 80,
+//     isInside: false,
+//     colour: "yellow",
+//     trainingLevel: "beginner",
+// };
+
+// horses.horseFour = newHorse;
+
+// horses.horseOne.isHungry = true;
+// horses.horseTwo.isHungry = false;
+// horses.horseThree.isHungry = false;
+// horses.horseFour.isHungry = true;
+
+// function availableStalls(numberOfStalls, numberOfHorses) {
+//     console.log(
+//     " There are " + (numberOfStalls - numberOfHorses) +
+//     " stalls available."
+//   );
+// }
+
+// availableStalls(10, 5);
+// // => "There are 5 stalls available."
+// availableStalls(60, 54);
+// // => "There are 6 stalls available."
+// availableStalls(2,2);
+
+// function owedRent(horse, lateFee) {
+//     console.log(horse.name + " owes $" + (horse.monthlyRent - lateFee) +" in backpay.")
+// }
+
+// const LATE_FEE = 25;
+
+// owedRent(horses.horseFour, LATE_FEE);
+
+// function chosenHorse(horse) {
+//     return (
+//         "This is " +
+//         horse.name +
+//         ", you can also call him/her " +
+//         horse.nickname +
+//         "!"
+//     );
+// }
+
+// console.log(chosenHorse(horses.horseTwo));
+
+// FINAL STABLES
+
+//         ,--,
+//       _/  ^\\
+//   _.-'  O   \\
+// ,'      ____/
+// |    .-'    \\
+// |  .'        \`-.
+//  \\ /   .----.   \\
+//   \\   /      \\   |
+//    |  \\ .--. /   |
+//    |   '----'    |
+//    |             /
+//    |            /
+//    |           /
+//   /|          /
+//  / |    _    /
+// /  | .-\` \`-./
+// \\  |/  .-.  \\
+//  \\     \\_/   \\
+//   \`-._       /
+//        \`----'
 //
-// Create a variable and use it to store a message for visitors to the stable.
-// Create a variable and use it to store a message that monthly payment is late, and the amount owing.
-// Include the name of your horse in the message.
 
-//------------------------- First day (Lab #2, Week 4) -------------------------//
+//------------------------- Seting up shop -------------------------//
 
-// Using an object, add at least 3 horses to your stables.
-//
-// The horses should have the following properties:
-// - name, nickname, favorite treat (string)
-// - age, monthly rent (number)
-// - location (boolean inside/outside)
-// - two unique properties of your choice (use any primitive)
+let horses = [];
+let message;
+let monthlyRent;
+let lateFee;
+let emptyStalls = 8;
 
-// Store the horses you've just created in a "horses" variable.
-// Keep your old horse info from week one for now.
+//------------------------- First day -------------------------//
+function Horse(
+    horseName,
+    horseNickname,
+    horseFaveTreat,
+    horseAge,
+    horseMonthlyRent,
+    horseIsInside,
+    horseSpeed,
+    horseColour
+) {
+    this.name = horseName;
+    this.nickname = horseNickname;
+    this.faveTreat = horseFaveTreat;
+    this.age = horseAge;
+    this.monthlyRent = horseMonthlyRent;
+    this.isInside = horseIsInside;
+    this.speed = horseSpeed;
+    this.colour = horseColour;
+    this.intro1 = function () {
+        console.log(
+            "Welcome to our stables, say hi to " +
+                this.name +
+                "! You can call him/her " +
+                this.nickname +
+                ". " +
+                this.name +
+                " is " +
+                this.speed +
+                " on the track!"
+        );
+    };
+    this.intro2 = function () {
+        console.log(this.name + " is " + this.colour + ".");
+    };
+}
 
-// Fancy! Another horse wants to be stabled! Create a variable that stores an object
-// literal of your new horse, and add it to your "horses" variable.
+let horseAlex = new Horse(
+    "Alex",
+    "Bamboo",
+    "Kitkat",
+    6,
+    70,
+    true,
+    "very fast",
+    "white"
+);
 
-// Initialize new property to your horses: a boolean that allows you to check if your horse
-// is hungry or not. Use dot notation.
+let horseKaty = new Horse(
+    "Katy",
+    "Sugar",
+    "Cream",
+    3,
+    50,
+    false,
+    "average",
+    "black"
+);
 
-//------------------------- Growing our business (Lab #2, Week 6) -------------------------//
+let horseWill = new Horse(
+    "Will",
+    "Boba",
+    "Potato",
+    8,
+    90,
+    true,
+    "fast",
+    "brown"
+);
 
-// Create a variable that stores your total number of stalls.
-// Create a function that logs out how many stalls are available, given how many horses you have in your stable.
+horses = [horseAlex, horseKaty, horseWill];
 
-// Create a function that logs out how much will an individual horse will owe if rent is
-// paid late. Invoke the function.
-
-// Create and invoke a function that returns (not logs) the nickname of a chosen horse. Log out
-// the return value outside of the function.
-
-let horseName = "Jelly";
-let horseAge = "5";
-let isHorseInside = true;
-let monthlyFee = 100;
-let latePaymentFee = monthlyFee * 0.2;
-
-let welcomeMessage = "Welcome to my stables!";
-let latePaymentMessage =
-    "The monthly payment for " +
-    horseName +
-    " is " +
-    monthlyFee +
-    ". The fee due to late monthly payment is " +
-    latePaymentFee +
-    ". The total fee is " +
-    (monthlyFee + latePaymentFee) +
-    ".";
-
-let horses = {
-    horseOne: {
-        name: horseName,
-        nickname: "Choco",
-        favTreat: "candy",
-        age: 3,
-        monthlyRent: monthlyFee,
-        isInside: isHorseInside,
-        colour: "black",
-        trainingLevel: "beginner",
-    },
-    horseTwo: {
-        name: "Lily",
-        nickname: "Milk",
-        favTreat: "peanut",
-        age: 7,
-        monthlyRent: 130,
-        isInside: false,
-        colour: "brown",
-        trainingLevel: "advanced",
-    },
-    horseThree: {
-        name: "Flora",
-        nickname: "Bubble",
-        favTreat: "chips",
-        age: 10,
-        monthlyRent: 155,
-        isInside: true,
-        colour: "white",
-        trainingLevel: "intermediate",
-    },
-};
-
-let newHorse = {
-    name: "Leena",
-    nickname: "Tea",
-    favTreat: "potato",
-    age: 4,
-    monthlyRent: 80,
+let horseBob = {
+    name: "Bob",
+    nickname: "Lulu",
+    faveTreat: "Cookies",
+    age: 5,
+    monthlyRent: 35,
     isInside: false,
-    colour: "yellow",
-    trainingLevel: "beginner",
+    speed: "slow",
+    colour: "beige",
 };
 
-horses.horseFour = newHorse;
+horses.push(horseBob);
 
-horses.horseOne.isHungry = true;
-horses.horseTwo.isHungry = false;
-horses.horseThree.isHungry = false;
-horses.horseFour.isHungry = true;
+horseAlex.isHungry = true;
+horseKaty.isHungry = false;
+horseWill.isHungry = true;
+horseBob.isHungry = true;
 
-const totalStalls = 10;
+console.log(horses);
+horses[0].intro1();
 
-function availableStalls(numberOfStalls, numberOfHorses) {
-    let numberOfAvailableStalls = numberOfStalls - numberOfHorses;
-    console.log("There are " + numberOfAvailableStalls + " stalls available!");
+//------------------------- Stable roster -------------------------//
+
+// [
+//   Horse {
+//     name: 'Alex',
+//     nickname: 'Bamboo',
+//     faveTreat: 'Kitkat',
+//     age: 6,
+//     monthlyRent: 70,
+//     isInside: true,
+//     speed: 'very fast',
+//     colour: 'white',
+//     intro1: [Function (anonymous)],
+//     intro2: [Function (anonymous)],
+//     isHungry: true
+//   },
+//   Horse {
+//     name: 'Katy',
+//     nickname: 'Sugar',
+//     faveTreat: 'Cream',
+//     age: 3,
+//     monthlyRent: 50,
+//     isInside: false,
+//     speed: 'average',
+//     colour: 'black',
+//     intro1: [Function (anonymous)],
+//     intro2: [Function (anonymous)],
+//     isHungry: false
+//   },
+//   Horse {
+//     name: 'Will',
+//     nickname: 'Boba',
+//     faveTreat: 'Potato',
+//     age: 8,
+//     monthlyRent: 90,
+//     isInside: true,
+//     speed: 'fast',
+//     colour: 'brown',
+//     intro1: [Function (anonymous)],
+//     intro2: [Function (anonymous)],
+//     isHungry: true
+//   },
+//   {
+//     name: 'Bob',
+//     nickname: 'Lulu',
+//     faveTreat: 'Cookies',
+//     age: 5,
+//     monthlyRent: 35,
+//     isInside: false,
+//     speed: 'slow',
+//     colour: 'beige',
+//     isHungry: true
+//   }
+// ]
+
+//---------------------- Growing business ----------------------//
+
+let remainingStalls = emptyStalls - horses.length;
+
+if (remainingStalls < 2) {
+    console.log("We need to build more stalls");
+} else {
+    console.log("We have " + remainingStalls + " available!");
 }
 
-function latePaymentNotice(horse) {
+function owedRent(horse) {
+    let lateTotalFee = horse.monthlyRent * 1.3;
     console.log(
-        "Your payment for " +
-            horse.name +
-            " is late! You owe $" +
-            horse.monthlyRent * 0.2 +
-            " plus the monthly fee of $" +
-            horse.monthlyRent +
-            "!"
+        "Your late fee for " + horse.name + " is $" + lateTotalFee + "."
     );
 }
 
-function chosenHorse(horse) {
-    return (
-        "This is " +
-        horse.name +
-        ", you can also call him/her " +
-        horse.nickname +
-        "!"
-    );
+owedRent(horses[2]);
+
+let desiredTreat = "Potato";
+
+for (let i = 0; i < horses.length; i++) {
+    if (horses[i].faveTreat === desiredTreat) {
+        break;
+    } else {
+        console.log(horses[i].name + " doesn't like " + desiredTreat + "!");
+    }
 }
 
-availableStalls(totalStalls, 4);
-latePaymentNotice(horses.horseOne);
-console.log(chosenHorse(horses.horseTwo));
+function getHorseNickname(chosenHorse) {
+    return chosenHorse.nickname;
+}
+
+console.log(getHorseNickname(horses[1]));
+
+//------------------------- Day to day operations -------------------------//
+
+function findHorse(chosenColour) {
+    for (let i = 0; i < horses.length; i++) {
+        if (chosenColour === horses[i].colour) {
+            console.log(
+                horses[i].name +
+                    " is over there with " +
+                    horses[i].colour +
+                    " hair! We found " +
+                    horses[i].name +
+                    "!"
+            );
+        }
+    }
+}
+
+findHorse("beige");
+
+function movedOutside() {
+    for (let i = 0; i < horses.length; i++)
+        if (horses[i].isInside) {
+            console.log(
+                horses[i].name + " has been moved to spend time in the sun."
+            );
+        }
+}
+
+movedOutside();
+
+function movingHorse() {
+    for (let i = 0; i < horses.length; i++) {
+        if (horses[i].isInside) {
+            console.log(
+                "Go outside, " + horses[i].name + "! It is a sunny day!"
+            );
+        } else {
+            console.log("Go inside, " + horses[i].name + "! Time to eat!");
+        }
+    }
+}
+
+movingHorse();
+
+function fedHorse() {
+    for (let i = 0; i < horses.length; i++) {
+        if (!horses[i].isInside) {
+            console.log(
+                horses[i].name +
+                    " is outside. Come in, " +
+                    horses[i].name +
+                    "! I have some treats for you!"
+            );
+        } else {
+            console.log(
+                horses[i].name + " is already inside and enjoying the food."
+            );
+        }
+    }
+}
+
+fedHorse();
+
+function getDark() {
+    for (let i = 0; i < horses.length; i++) {
+        if (!horses[i].isInside) {
+            console.log("Come in, " + horses[i].name + "! It's late.");
+        }
+    }
+}
+
+getDark();
